@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Rhymo Docs</title>
+  <meta name="description" content="Documentation for Rhymo, the multipurpose Discord bot and dashboard." />
+  <style>
+    :root {
+      --bg: #0f0a1a;
+      --bg2: #161022;
+      --card: rgba(28, 20, 48, 0.92);
+      --text: #f3eefc;
+      --muted: #b7a8d4;
+      --purple: #a78bfa;
+      --purple2: #8b7cff;
+      --line: rgba(167, 139, 250, 0.22);
+      --ok: #86efac;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+      background:
+        radial-gradient(1200px 600px at 10% -10%, rgba(139, 124, 255, 0.22), transparent 55%),
+        radial-gradient(900px 500px at 100% 0%, rgba(167, 139, 250, 0.12), transparent 50%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+    }
+    a { color: var(--purple); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .shell {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      min-height: 100vh;
+    }
+    .sidebar {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow: auto;
+      padding: 22px 18px 32px;
+      border-right: 1px solid var(--line);
+      background: rgba(12, 8, 22, 0.9);
+      backdrop-filter: blur(10px);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 750;
+      letter-spacing: 0.02em;
+      margin-bottom: 6px;
+    }
+    .brand span {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--purple), #c4b5fd);
+      box-shadow: 0 0 16px rgba(167, 139, 250, 0.7);
+    }
+    .side-sub {
+      color: var(--muted);
+      font-size: 13px;
+      margin: 0 0 18px;
+    }
+    .nav-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin: 16px 0 8px;
+      font-weight: 700;
+    }
+    .nav a {
+      display: block;
+      color: var(--text);
+      padding: 9px 12px;
+      border-radius: 10px;
+      margin-bottom: 4px;
+      text-decoration: none;
+      font-size: 14.5px;
+    }
+    .nav a:hover, .nav a.active {
+      background: rgba(167, 139, 250, 0.14);
+      color: #efe7ff;
+      text-decoration: none;
+    }
+    .main {
+      padding: 34px 28px 80px;
+      max-width: 860px;
+    }
+    .hero {
+      padding: 8px 0 18px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 28px;
+    }
+    .hero h1 {
+      margin: 0 0 8px;
+      font-size: clamp(1.8rem, 3vw, 2.3rem);
+      letter-spacing: -0.02em;
+    }
+    .hero p {
+      margin: 0;
+      color: var(--muted);
+      max-width: 58ch;
+    }
+    section.doc {
+      margin-bottom: 42px;
+      scroll-margin-top: 18px;
+    }
+    section.doc h2 {
+      margin: 0 0 10px;
+      font-size: 1.35rem;
+    }
+    section.doc h3 {
+      margin: 18px 0 8px;
+      font-size: 1.05rem;
+      color: #e9e0ff;
+    }
+    section.doc p, section.doc li {
+      color: #e6def6;
+      font-size: 15px;
+    }
+    section.doc ul {
+      padding-left: 1.15rem;
+      margin: 8px 0 12px;
+    }
+    section.doc li { margin: 6px 0; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 16px 18px;
+      margin: 14px 0;
+    }
+    .note {
+      border-left: 3px solid var(--purple2);
+      padding-left: 12px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    code, .cmd {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.92em;
+      background: rgba(0,0,0,0.28);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 1px 7px;
+    }
+    .top-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border-radius: 999px;
+      padding: 10px 14px;
+      border: 1px solid var(--line);
+      background: rgba(167, 139, 250, 0.12);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .btn:hover { background: rgba(167, 139, 250, 0.2); text-decoration: none; }
+    .btn.primary {
+      background: linear-gradient(135deg, #8b7cff, #a78bfa);
+      border-color: transparent;
+      color: #120a22;
+    }
+    footer {
+      margin-top: 48px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .menu-btn {
+      display: none;
+      position: fixed;
+      top: 12px;
+      left: 12px;
+      z-index: 30;
+      border: 1px solid var(--line);
+      background: rgba(18, 12, 32, 0.92);
+      color: var(--text);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-weight: 700;
+    }
+    @media (max-width: 900px) {
+      .shell { grid-template-columns: 1fr; }
+      .sidebar {
+        position: fixed;
+        inset: 0 auto 0 0;
+        width: min(86vw, 320px);
+        transform: translateX(-105%);
+        transition: transform 0.2s ease;
+        z-index: 40;
+      }
+      .sidebar.open { transform: translateX(0); }
+      .menu-btn { display: inline-flex; }
+      .main { padding: 64px 18px 64px; }
+      .backdrop {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(0,0,0,0.45);
+        z-index: 35;
+      }
+      .backdrop.show { display: block; }
+    }
+  </style>
+</head>
+<body>
+  <button class="menu-btn" id="menuBtn" type="button">Menu</button>
+  <div class="backdrop" id="backdrop"></div>
+  <div class="shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand"><span></span> Rhymo Docs</div>
+      <p class="side-sub">Guides for the bot and website.</p>
+      <nav class="nav">
+        <div class="nav-label">Start</div>
+        <a href="#getting-started" class="active">Getting started</a>
+        <a href="#permissions">Permissions</a>
+        <div class="nav-label">Bot</div>
+        <a href="#security">Security</a>
+        <a href="#moderation">Moderation</a>
+        <a href="#fun">Fun</a>
+        <a href="#community">Community</a>
+        <a href="#utility">Utility</a>
+        <div class="nav-label">More</div>
+        <a href="#website">Website</a>
+        <a href="#promo">Promo codes</a>
+        <a href="#help-book">Help book</a>
+      </nav>
+    </aside>
+    <main class="main">
+      <div class="hero">
+        <h1>Rhymo documentation</h1>
+        <p>
+          Short guides for setup, security, moderation, fun features, and the dashboard.
+          Security tools stay free for everyone.
+        </p>
+        <div class="top-links">
+          <a class="btn primary" href="https://rhymoapp.github.io/rhymo-website/" target="_blank" rel="noopener noreferrer">Open Rhymo site</a>
+          <a class="btn" href="#getting-started">Start here</a>
+        </div>
+      </div>
+
+      <section class="doc" id="getting-started">
+        <h2>Getting started</h2>
+        <p>Invite Rhymo, put its role near the top, then run a few setup commands.</p>
+        <div class="card">
+          <h3>Quick path</h3>
+          <ul>
+            <li>Add Rhymo from the official website or invite link.</li>
+            <li>Drag Rhymo’s role above roles it needs to moderate.</li>
+            <li>Save a layout with <span class="cmd">/snapshot save</span> (server owner).</li>
+            <li>Open <span class="cmd">/help book</span> in Discord for an in-app guide.</li>
+          </ul>
+        </div>
+        <p class="note">Use the official Rhymo site only. Other copies are not affiliated.</p>
+      </section>
+
+      <section class="doc" id="permissions">
+        <h2>Permissions</h2>
+        <p>Most commands need normal Discord permissions. A few need the server owner.</p>
+        <ul>
+          <li><strong>Server owner:</strong> snapshot save, some security defaults, prefix changes.</li>
+          <li><strong>Manage Server / Manage Channels:</strong> view saved snapshot, many dashboard tools.</li>
+          <li><strong>Manage Messages / Ban Members / etc.:</strong> matching mod actions.</li>
+        </ul>
+        <p>If a command fails, check channel permissions and role height first.</p>
+      </section>
+
+      <section class="doc" id="security">
+        <h2>Security</h2>
+        <p>Protection tools stay free. Nothing here is locked behind promo codes.</p>
+        <h3>Snapshots</h3>
+        <ul>
+          <li><span class="cmd">/snapshot save</span> stores name, icon, roles, and channels (owner).</li>
+          <li><span class="cmd">/saved snapshot</span> shows the saved layout in pages (mods).</li>
+          <li>Recovery commands rebuild from that save. Keep Rhymo high in the role list.</li>
+        </ul>
+        <h3>Panels and shields</h3>
+        <ul>
+          <li>Security panel for anti-nuke, anti-spam, anti-raid style thresholds.</li>
+          <li>Blocked bots, anti-alt, anti-NSFW, and raid tools when you need them.</li>
+        </ul>
+      </section>
+
+      <section class="doc" id="moderation">
+        <h2>Moderation</h2>
+        <p>Staff tools for day-to-day cases.</p>
+        <ul>
+          <li><strong>Infractions:</strong> warn, note, and track history.</li>
+          <li><strong>Limit / vlimit / quarantine:</strong> step up restrictions. Quarantine can isolate someone to an appeal channel.</li>
+          <li><strong>Ban / softban / purge:</strong> standard cleanup.</li>
+          <li><strong>Mod log:</strong> send staff actions to a log channel.</li>
+          <li><strong>Audit lookover:</strong> quick overview for staff.</li>
+        </ul>
+      </section>
+
+      <section class="doc" id="fun">
+        <h2>Fun</h2>
+        <p>Light features. Some limits can improve while a promo is active.</p>
+        <ul>
+          <li><span class="cmd">/coin open</span>, <span class="cmd">/coin inventory</span>, <span class="cmd">/coin rarities</span></li>
+          <li><strong>Botify:</strong> temporary custom name and avatar style.</li>
+          <li><strong>Rate pfp:</strong> rate a profile picture. Cooldown applies.</li>
+          <li><strong>Music:</strong> play in a voice channel when the music module is online.</li>
+          <li><strong>Polls:</strong> staff can run polls where enabled.</li>
+        </ul>
+      </section>
+
+      <section class="doc" id="community">
+        <h2>Community</h2>
+        <ul>
+          <li><strong>Welcomer:</strong> text or image welcomes.</li>
+          <li><strong>Verification:</strong> optional gates for new members.</li>
+          <li><strong>Self-promo controls:</strong> allow or auto-delete invite links.</li>
+          <li>Announcement tools where you turned them on.</li>
+        </ul>
+      </section>
+
+      <section class="doc" id="utility">
+        <h2>Utility</h2>
+        <ul>
+          <li><span class="cmd">/server info</span> and <span class="cmd">/bot info</span> for quick stats.</li>
+          <li>Prefix config for the server owner where prefix commands are used.</li>
+          <li>Say, slowmode, and related helpers for staff.</li>
+          <li><span class="cmd">/promocode status</span> shows promo time left on your account.</li>
+        </ul>
+      </section>
+
+      <section class="doc" id="website">
+        <h2>Website</h2>
+        <p>Sign in with Discord on the official Rhymo site.</p>
+        <ul>
+          <li>Open servers you can manage.</li>
+          <li>Use Server Management for live status, logs, embeds, and interactions.</li>
+          <li>Redeem promo codes under Settings.</li>
+          <li>Owner-only tools stay in the drawer for the owner account.</li>
+        </ul>
+      </section>
+
+      <section class="doc" id="promo">
+        <h2>Promo codes</h2>
+        <p>Promo codes unlock QoL and fun perks on <strong>your Discord account</strong>. They are global, not per server.</p>
+        <ul>
+          <li>Redeem on the website under Settings.</li>
+          <li>Check time left with <span class="cmd">/promocode status</span>.</li>
+          <li>When time runs out, those perks stop on their own.</li>
+          <li>Security features are never locked behind a code.</li>
+        </ul>
+      </section>
+
+      <section class="doc" id="help-book">
+        <h2>Help book</h2>
+        <p>In Discord, run <span class="cmd">/help book</span>.</p>
+        <p>It opens a short chapter menu for Security, Moderation, Fun, Community, Utility, and Website.</p>
+      </section>
+
+      <footer>
+        <p>© 2026 Rhymo. Official docs. Not affiliated with Discord Inc.</p>
+        <p>Main site: <a href="https://rhymoapp.github.io/rhymo-website/" target="_blank" rel="noopener noreferrer">rhymoapp.github.io</a></p>
+      </footer>
+    </main>
+  </div>
+  <script>
+    const sidebar = document.getElementById("sidebar");
+    const backdrop = document.getElementById("backdrop");
+    const menuBtn = document.getElementById("menuBtn");
+    function closeMenu() {
+      sidebar.classList.remove("open");
+      backdrop.classList.remove("show");
+    }
+    menuBtn.addEventListener("click", () => {
+      sidebar.classList.add("open");
+      backdrop.classList.add("show");
+    });
+    backdrop.addEventListener("click", closeMenu);
+    document.querySelectorAll(".nav a").forEach((a) => {
+      a.addEventListener("click", () => {
+        document.querySelectorAll(".nav a").forEach((x) => x.classList.remove("active"));
+        a.classList.add("active");
+        closeMenu();
+      });
+    });
+    const links = [...document.querySelectorAll(".nav a")];
+    const sections = links.map((a) => document.querySelector(a.getAttribute("href"))).filter(Boolean);
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          const id = entry.target.id;
+          links.forEach((a) => a.classList.toggle("active", a.getAttribute("href") === "#" + id));
+        });
+      },
+      { rootMargin: "-40% 0px -50% 0px", threshold: 0.01 }
+    );
+    sections.forEach((s) => io.observe(s));
+  </script>
+</body>
+</html>
