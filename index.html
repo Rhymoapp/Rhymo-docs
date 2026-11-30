@@ -5,6 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Rhymo Docs</title>
   <meta name="description" content="Documentation for Rhymo, the multipurpose Discord bot and dashboard." />
+  <meta name="theme-color" content="#8b7cff" />
+  <meta property="og:title" content="Rhymo Docs" />
+  <meta property="og:description" content="Documentation for Rhymo, the multipurpose Discord bot and dashboard." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://rhymoapp.github.io/rhymo-docs/" />
   <style>
     :root {
       --bg: #0f0a1a;
@@ -228,146 +233,135 @@
       <div class="brand"><span></span> Rhymo Docs</div>
       <p class="side-sub">Guides for the bot and website.</p>
       <nav class="nav">
-        <div class="nav-label">Start</div>
-        <a href="#getting-started" class="active">Getting started</a>
-        <a href="#permissions">Permissions</a>
-        <div class="nav-label">Bot</div>
-        <a href="#security">Security</a>
-        <a href="#moderation">Moderation</a>
-        <a href="#fun">Fun</a>
-        <a href="#community">Community</a>
-        <a href="#utility">Utility</a>
-        <div class="nav-label">More</div>
-        <a href="#website">Website</a>
-        <a href="#promo">Promo codes</a>
-        <a href="#help-book">Help book</a>
+        <div class="nav-label">Menu</div>
+        <a href="#overview" class="active">Overview</a>
+        <a href="#about">About</a>
       </nav>
     </aside>
     <main class="main">
       <div class="hero">
         <h1>Rhymo documentation</h1>
         <p>
-          Short guides for setup, security, moderation, fun features, and the dashboard.
-          Security tools stay free for everyone.
+          Two places to look. Overview covers the confusing parts.
+          About covers what Rhymo is.
         </p>
         <div class="top-links">
           <a class="btn primary" href="https://rhymoapp.github.io/rhymo-website/" target="_blank" rel="noopener noreferrer">Open Rhymo site</a>
-          <a class="btn" href="#getting-started">Start here</a>
+          <a class="btn" href="#overview">Overview</a>
+          <a class="btn" href="#about">About</a>
         </div>
       </div>
 
-      <section class="doc" id="getting-started">
-        <h2>Getting started</h2>
-        <p>Invite Rhymo, put its role near the top, then run a few setup commands.</p>
+      <section class="doc" id="overview">
+        <h2>Overview</h2>
+        <p>Guides for the parts people get stuck on. Short answers only.</p>
+
         <div class="card">
-          <h3>Quick path</h3>
+          <h3>First setup</h3>
           <ul>
-            <li>Add Rhymo from the official website or invite link.</li>
-            <li>Drag Rhymo’s role above roles it needs to moderate.</li>
-            <li>Save a layout with <span class="cmd">/snapshot save</span> (server owner).</li>
-            <li>Open <span class="cmd">/help book</span> in Discord for an in-app guide.</li>
+            <li>Invite Rhymo from the official website.</li>
+            <li>Move Rhymo’s role near the top of the role list.</li>
+            <li>Server owner runs <span class="cmd">/snapshot save</span>.</li>
+            <li>Staff can open <span class="cmd">/help book</span> inside Discord.</li>
           </ul>
         </div>
-        <p class="note">Use the official Rhymo site only. Other copies are not affiliated.</p>
-      </section>
 
-      <section class="doc" id="permissions">
-        <h2>Permissions</h2>
-        <p>Most commands need normal Discord permissions. A few need the server owner.</p>
+        <h3>Permissions that matter</h3>
         <ul>
           <li><strong>Server owner:</strong> snapshot save, some security defaults, prefix changes.</li>
-          <li><strong>Manage Server / Manage Channels:</strong> view saved snapshot, many dashboard tools.</li>
-          <li><strong>Manage Messages / Ban Members / etc.:</strong> matching mod actions.</li>
+          <li><strong>Manage Server / Manage Channels:</strong> view saved snapshot, many website tools.</li>
+          <li><strong>Manage Roles:</strong> limit, vlimit, quarantine, and related role tools.</li>
+          <li><strong>Other mod perms:</strong> match the action (messages, ban, timeout, and so on).</li>
         </ul>
-        <p>If a command fails, check channel permissions and role height first.</p>
-      </section>
+        <p class="note">If a command fails, check channel perms and role height first.</p>
 
-      <section class="doc" id="security">
-        <h2>Security</h2>
-        <p>Protection tools stay free. Nothing here is locked behind promo codes.</p>
-        <h3>Snapshots</h3>
+        <h3>Snapshots and recovery</h3>
         <ul>
           <li><span class="cmd">/snapshot save</span> stores name, icon, roles, and channels (owner).</li>
           <li><span class="cmd">/saved snapshot</span> shows the saved layout in pages (mods).</li>
-          <li>Recovery commands rebuild from that save. Keep Rhymo high in the role list.</li>
+          <li>Recovery uses that save. Keep Rhymo high in the role list.</li>
         </ul>
-        <h3>Panels and shields</h3>
-        <ul>
-          <li>Security panel for anti-nuke, anti-spam, anti-raid style thresholds.</li>
-          <li>Blocked bots, anti-alt, anti-NSFW, and raid tools when you need them.</li>
-        </ul>
-      </section>
 
-      <section class="doc" id="moderation">
-        <h2>Moderation</h2>
-        <p>Staff tools for day-to-day cases.</p>
+        <h3>Limit, vlimit, quarantine</h3>
         <ul>
-          <li><strong>Infractions:</strong> warn, note, and track history.</li>
-          <li><strong>Limit / vlimit / quarantine:</strong> step up restrictions. Quarantine can isolate someone to an appeal channel.</li>
-          <li><strong>Ban / softban / purge:</strong> standard cleanup.</li>
-          <li><strong>Mod log:</strong> send staff actions to a log channel.</li>
-          <li><strong>Audit lookover:</strong> quick overview for staff.</li>
+          <li>Create the roles first with the role commands.</li>
+          <li>Apply them with <span class="cmd">/limit user</span>.</li>
+          <li>You need a higher role than the target. Equal roles are not enough.</li>
+          <li>Only the server owner can limit people who have Manage Roles or Administrator.</li>
+          <li>Quarantine strips other roles, isolates the member to <span class="cmd">#quarantined</span>, and offers appeal.</li>
+          <li><span class="cmd">/unlimit</span> removes those roles and can restore saved roles after quarantine.</li>
         </ul>
-      </section>
 
-      <section class="doc" id="fun">
-        <h2>Fun</h2>
-        <p>Light features. Some limits can improve while a promo is active.</p>
+        <h3>Security panel</h3>
         <ul>
-          <li><span class="cmd">/coin open</span>, <span class="cmd">/coin inventory</span>, <span class="cmd">/coin rarities</span></li>
-          <li><strong>Botify:</strong> temporary custom name and avatar style.</li>
-          <li><strong>Rate pfp:</strong> rate a profile picture. Cooldown applies.</li>
-          <li><strong>Music:</strong> play in a voice channel when the music module is online.</li>
-          <li><strong>Polls:</strong> staff can run polls where enabled.</li>
+          <li>Use it to tune anti-nuke, anti-spam, anti-raid style thresholds.</li>
+          <li>Turning major security grids off can require the owner, or a staff request the owner accepts.</li>
         </ul>
-      </section>
 
-      <section class="doc" id="community">
-        <h2>Community</h2>
+        <h3>Website tools</h3>
         <ul>
-          <li><strong>Welcomer:</strong> text or image welcomes.</li>
-          <li><strong>Verification:</strong> optional gates for new members.</li>
-          <li><strong>Self-promo controls:</strong> allow or auto-delete invite links.</li>
-          <li>Announcement tools where you turned them on.</li>
+          <li>Sign in with Discord on the official Rhymo site.</li>
+          <li>Open servers you manage for status, logs, embeds, and interactions.</li>
+          <li>Promo codes live under Settings. Redeem is per Discord account.</li>
+          <li>Owner-only tools stay in the drawer for the owner account only.</li>
         </ul>
-      </section>
 
-      <section class="doc" id="utility">
-        <h2>Utility</h2>
+        <h3>Promo codes</h3>
         <ul>
-          <li><span class="cmd">/server info</span> and <span class="cmd">/bot info</span> for quick stats.</li>
-          <li>Prefix config for the server owner where prefix commands are used.</li>
-          <li>Say, slowmode, and related helpers for staff.</li>
-          <li><span class="cmd">/promocode status</span> shows promo time left on your account.</li>
-        </ul>
-      </section>
-
-      <section class="doc" id="website">
-        <h2>Website</h2>
-        <p>Sign in with Discord on the official Rhymo site.</p>
-        <ul>
-          <li>Open servers you can manage.</li>
-          <li>Use Server Management for live status, logs, embeds, and interactions.</li>
-          <li>Redeem promo codes under Settings.</li>
-          <li>Owner-only tools stay in the drawer for the owner account.</li>
-        </ul>
-      </section>
-
-      <section class="doc" id="promo">
-        <h2>Promo codes</h2>
-        <p>Promo codes unlock QoL and fun perks on <strong>your Discord account</strong>. They are global, not per server.</p>
-        <ul>
-          <li>Redeem on the website under Settings.</li>
+          <li>Perks are global on your account, not per server.</li>
           <li>Check time left with <span class="cmd">/promocode status</span>.</li>
-          <li>When time runs out, those perks stop on their own.</li>
+          <li>When time ends, those perks stop on their own.</li>
           <li>Security features are never locked behind a code.</li>
         </ul>
+
+        <h3>Common “why didn’t it work?” cases</h3>
+        <ul>
+          <li>Rhymo’s role is too low to edit a target role or member.</li>
+          <li>You tried to limit someone at or above your top role.</li>
+          <li>The limited or quarantine role was never created in that server.</li>
+          <li>You are not signed in on the website, so server lists stay empty.</li>
+        </ul>
       </section>
 
-      <section class="doc" id="help-book">
-        <h2>Help book</h2>
-        <p>In Discord, run <span class="cmd">/help book</span>.</p>
-        <p>It opens a short chapter menu for Security, Moderation, Fun, Community, Utility, and Website.</p>
+      <section class="doc" id="about">
+        <h2>About</h2>
+        <p>What Rhymo is, and what it is built for.</p>
+
+        <div class="card">
+          <h3>In short</h3>
+          <p>
+            Rhymo is a multipurpose Discord bot for security, moderation, fun, community tools, and utility.
+            One bot instead of five. Made for real servers.
+          </p>
+        </div>
+
+        <h3>What Rhymo covers</h3>
+        <ul>
+          <li><strong>Security:</strong> snapshots, recovery, anti-nuke style tools, blocked bots, anti-alt, anti-NSFW, raid tools.</li>
+          <li><strong>Moderation:</strong> infractions, limit roles, quarantine, bans, purge, mod logs, audits.</li>
+          <li><strong>Fun:</strong> coins, botify, rate pfp, music when online, polls.</li>
+          <li><strong>Community:</strong> welcomer, verification, self-promo controls, announcements.</li>
+          <li><strong>Utility:</strong> server info, bot info, prefix tools, staff helpers.</li>
+          <li><strong>Website:</strong> dashboard, server management, embed builder, interaction builder, promo redeem.</li>
+        </ul>
+
+        <h3>Rules we keep</h3>
+        <ul>
+          <li>Security tools stay free. Promo codes do not lock protection.</li>
+          <li>This is the official Rhymo site and docs. Copies are not affiliated.</li>
+          <li>Role hierarchy is respected. Lower staff cannot punish higher roles.</li>
+        </ul>
+
+        <h3>Help inside Discord</h3>
+        <p>
+          Run <span class="cmd">/help book</span> for a chapter menu covering Security, Moderation, Fun, Community, Utility, and Website.
+        </p>
+
+        <h3>Links</h3>
+        <ul>
+          <li>Main site: <a href="https://rhymoapp.github.io/rhymo-website/" target="_blank" rel="noopener noreferrer">rhymoapp.github.io/rhymo-website</a></li>
+          <li>Docs: <a href="https://rhymoapp.github.io/rhymo-docs/" target="_blank" rel="noopener noreferrer">rhymoapp.github.io/rhymo-docs</a></li>
+        </ul>
       </section>
 
       <footer>
