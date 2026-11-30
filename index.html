@@ -236,19 +236,21 @@
         <div class="nav-label">Menu</div>
         <a href="#overview" class="active">Overview</a>
         <a href="#about">About</a>
+        <a href="#helpful-tips">Helpful tips</a>
       </nav>
     </aside>
     <main class="main">
       <div class="hero">
         <h1>Rhymo documentation</h1>
         <p>
-          Two places to look. Overview covers the confusing parts.
-          About covers what Rhymo is.
+          Overview covers the confusing parts. About covers what Rhymo is.
+          Helpful tips are short habits that keep things smooth.
         </p>
         <div class="top-links">
           <a class="btn primary" href="https://rhymoapp.github.io/rhymo-website/" target="_blank" rel="noopener noreferrer">Open Rhymo site</a>
           <a class="btn" href="#overview">Overview</a>
           <a class="btn" href="#about">About</a>
+          <a class="btn" href="#helpful-tips">Helpful tips</a>
         </div>
       </div>
 
@@ -362,6 +364,51 @@
           <li>Main site: <a href="https://rhymoapp.github.io/rhymo-website/" target="_blank" rel="noopener noreferrer">rhymoapp.github.io/rhymo-website</a></li>
           <li>Docs: <a href="https://rhymoapp.github.io/rhymo-docs/" target="_blank" rel="noopener noreferrer">rhymoapp.github.io/rhymo-docs</a></li>
         </ul>
+      </section>
+
+
+      <section class="doc" id="helpful-tips">
+        <h2>Helpful tips</h2>
+        <p>Small habits that save time and prevent “why is this broken?” moments.</p>
+
+        <div class="card">
+          <h3>Role height</h3>
+          <ul>
+            <li>Keep Rhymo near the top of the role list.</li>
+            <li>Rhymo can only manage roles and members below its highest role.</li>
+            <li>If a limit or quarantine fails, check role order before anything else.</li>
+          </ul>
+        </div>
+
+        <h3>Snapshots</h3>
+        <ul>
+          <li>Run <span class="cmd">/snapshot save</span> after big channel or role changes.</li>
+          <li>A fresh save is better than an old one when you need recovery.</li>
+          <li>Mods can review the save with <span class="cmd">/saved snapshot</span>.</li>
+        </ul>
+
+        <h3>Limit tools</h3>
+        <ul>
+          <li>Create the Limited, Very Limited, or Quarantined role before using <span class="cmd">/limit user</span>.</li>
+          <li>You must outrank the target. Equal roles are not enough.</li>
+          <li>Only the server owner can limit people who have Manage Roles or Administrator.</li>
+        </ul>
+
+        <h3>Website</h3>
+        <ul>
+          <li>Sign in with Discord before opening server tools.</li>
+          <li>If the server list is empty, sign out and sign in again.</li>
+          <li>Promo codes are under Settings. They apply to your account, not one server.</li>
+        </ul>
+
+        <h3>Staff habits</h3>
+        <ul>
+          <li>Use <span class="cmd">/help book</span> when someone is new to Rhymo.</li>
+          <li>Prefer hierarchy-safe actions. Lower staff should not touch higher staff.</li>
+          <li>Security stays free. Promo perks are only for QoL and fun extras.</li>
+        </ul>
+
+        <p class="note">Still stuck? Check Overview for the full “why didn’t it work?” list.</p>
       </section>
 
       <footer>
