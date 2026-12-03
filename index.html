@@ -300,6 +300,17 @@
           <li>Turning major security grids off can require the owner, or a staff request the owner accepts.</li>
         </ul>
 
+        <h3>Invites and full server lockdown</h3>
+        <ul>
+          <li><span class="cmd">/disable invites</span> turns off Create Instant Invite for @everyone and tries to revoke existing invites (Manage Server).</li>
+          <li><span class="cmd">/enable invites</span> turns Create Instant Invite back on for @everyone (Manage Server).</li>
+          <li><span class="cmd">/purge user</span> deletes recent messages from one member in the current channel (Manage Messages).</li>
+          <li><span class="cmd">/full-server-lockdown</span> is Administrator only. It disables invites and freezes chat for @everyone in one step.</li>
+          <li>Lockdown is built to stay gentle on Discord limits: one role edit, invite deletes capped with short pauses, and it stops early if Discord says to slow down.</li>
+          <li>Use the <strong>Lift lockdown</strong> button on the lockdown message when the server is safe again.</li>
+          <li>Rhymo needs a high role so it can edit @everyone.</li>
+        </ul>
+
         <h3>Website tools</h3>
         <ul>
           <li>Sign in with Discord on the official Rhymo site.</li>
@@ -339,8 +350,8 @@
 
         <h3>What Rhymo covers</h3>
         <ul>
-          <li><strong>Security:</strong> snapshots, recovery, anti-nuke style tools, blocked bots, anti-alt, anti-NSFW, raid tools.</li>
-          <li><strong>Moderation:</strong> infractions, limit roles, quarantine, bans, purge, mod logs, audits.</li>
+          <li><strong>Security:</strong> snapshots, recovery, anti-nuke style tools, blocked bots, anti-alt, anti-NSFW, raid tools, invite control, full server lockdown.</li>
+          <li><strong>Moderation:</strong> infractions, limit roles, quarantine, bans, purge user, mod logs, audits.</li>
           <li><strong>Fun:</strong> coins, botify, rate pfp, music when online, polls.</li>
           <li><strong>Community:</strong> welcomer, verification, self-promo controls, announcements.</li>
           <li><strong>Utility:</strong> server info, bot info, prefix tools, staff helpers.</li>
